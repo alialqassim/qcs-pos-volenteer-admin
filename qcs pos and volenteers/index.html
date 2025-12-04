@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qatar Cancer Society - Donation POS System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo">QCS</h1>
+                    <h2>Qatar Cancer Society</h2>
+                    <p class="subtitle">Donation & Volunteer Management System</p>
+                </div>
+                <div class="header-info">
+                    <span id="current-date"></span>
+                    <span id="current-time"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="donations">Donations</button>
+                <button class="tab-btn" data-tab="volunteers">Volunteers</button>
+                <button class="tab-btn" data-tab="reports">Reports</button>
+            </div>
+
+            <!-- Donations Tab -->
+            <section id="donations" class="tab-content active">
+                <div class="section-title">
+                    <h3>Process Donation</h3>
+                </div>
+                
+                <div class="pos-container">
+                    <!-- Left Panel: Donation Items -->
+                    <div class="donation-items-panel">
+                        <h4>Select Donation Type</h4>
+                        <div class="items-grid">
+                            <button class="item-btn" data-amount="25" data-name="Bronze Supporter">
+                                <span class="item-icon">🎗️</span>
+                                <span class="item-name">Bronze</span>
+                                <span class="item-price">$25</span>
+                            </button>
+                            <button class="item-btn" data-amount="50" data-name="Silver Supporter">
+                                <span class="item-icon">🎖️</span>
+                                <span class="item-name">Silver</span>
+                                <span class="item-price">$50</span>
+                            </button>
+                            <button class="item-btn" data-amount="100" data-name="Gold Supporter">
+                                <span class="item-icon">👑</span>
+                                <span class="item-name">Gold</span>
+                                <span class="item-price">$100</span>
+                            </button>
+                            <button class="item-btn" data-amount="250" data-name="Platinum Supporter">
+                                <span class="item-icon">💎</span>
+                                <span class="item-name">Platinum</span>
+                                <span class="item-price">$250</span>
+                            </button>
+                            <button class="item-btn" data-amount="500" data-name="Emerald Supporter">
+                                <span class="item-icon">✨</span>
+                                <span class="item-name">Emerald</span>
+                                <span class="item-price">$500</span>
+                            </button>
+                            <button class="item-btn" data-amount="1000" data-name="Diamond Supporter">
+                                <span class="item-icon">💰</span>
+                                <span class="item-name">Diamond</span>
+                                <span class="item-price">$1000</span>
+                            </button>
+                        </div>
+
+                        <div class="custom-amount">
+                            <h5>Custom Amount</h5>
+                            <input type="number" id="custom-amount" placeholder="Enter amount" min="1">
+                            <button id="add-custom-btn" class="btn-primary">Add Custom</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Cart & Checkout -->
+                    <div class="cart-panel">
+                        <h4>Donation Cart</h4>
+                        <div class="cart-items" id="cart-items">
+                            <p class="empty-cart">No items in cart</p>
+                        </div>
+
+                        <div class="cart-summary">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax (5%):</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                        </div>
+
+                        <form class="donor-form">
+                            <h5>Donor Information</h5>
+                            <input type="text" id="donor-name" placeholder="Full Name" required>
+                            <input type="email" id="donor-email" placeholder="Email Address" required>
+                            <input type="tel" id="donor-phone" placeholder="Phone Number" required>
+                            <input type="text" id="donor-company" placeholder="Company (Optional)">
+                            
+                            <div class="checkbox-group">
+                                <label>
+                                    <input type="checkbox" id="donor-anon" name="anonymous">
+                                    <span>Anonymous Donation</span>
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="donor-recurring" name="recurring">
+                                    <span>Recurring Donation (Monthly)</span>
+                                </label>
+                            </div>
+                        </form>
+
+                        <div class="payment-methods">
+                            <h5>Payment Method</h5>
+                            <div class="method-buttons">
+                                <button class="method-btn active" data-method="cash">
+                                    💵 Cash
+                                </button>
+                                <button class="method-btn" data-method="card">
+                                    💳 Card
+                                </button>
+                                <button class="method-btn" data-method="online">
+                                    📱 Online
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="clear-cart-btn" class="btn-secondary">Clear Cart</button>
+                            <button id="process-donation-btn" class="btn-success">Process Donation</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Volunteers Tab -->
+            <section id="volunteers" class="tab-content">
+                <div class="section-title">
+                    <h3>Volunteer Registration</h3>
+                </div>
+
+                <div class="volunteer-container">
+                    <form class="volunteer-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" id="vol-first-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" id="vol-last-name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="vol-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="vol-phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Skills/Expertise</label>
+                            <textarea id="vol-skills" placeholder="List your skills..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Availability</label>
+                            <div class="availability-checkboxes">
+                                <label><input type="checkbox" value="weekday"> Weekdays</label>
+                                <label><input type="checkbox" value="weekend"> Weekends</label>
+                                <label><input type="checkbox" value="evening"> Evenings</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-success">Register Volunteer</button>
+                    </form>
+
+                    <div class="volunteers-list">
+                        <h4>Registered Volunteers</h4>
+                        <div id="volunteers-list-container" class="list-container">
+                            <p class="empty-list">No volunteers registered yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Tab -->
+            <section id="reports" class="tab-content">
+                <div class="section-title">
+                    <h3>Reports & Statistics</h3>
+                </div>
+
+                <div class="reports-container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h5>Total Donations</h5>
+                            <p class="stat-value" id="stat-total-donations">$0.00</p>
+                            <p class="stat-count" id="stat-donation-count">0 transactions</p>
+                        </div>
+                        <div class="stat-card">
+                            <h5>Average Donation</h5>
+                            <p class="stat-value" id="stat-avg-donation">$0.00</p>
+                        </div>
+                        <div class="stat-card">
+                            <h5>Registered Volunteers</h5>
+                            <p class="stat-value" id="stat-volunteers">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h5>Tax Collected</h5>
+                            <p class="stat-value" id="stat-tax">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="transactions-section">
+                        <h4>Recent Transactions</h4>
+                        <div id="transactions-list" class="transactions-list">
+                            <p class="empty-list">No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Qatar Cancer Society. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success">
+            <div class="modal-icon">✓</div>
+            <h2>Donation Processed Successfully!</h2>
+            <p id="receipt-message"></p>
+            <div class="receipt">
+                <div class="receipt-row">
+                    <span>Receipt ID:</span>
+                    <span id="receipt-id"></span>
+                </div>
+                <div class="receipt-row">
+                    <span>Amount:</span>
+                    <span id="receipt-amount"></span>
+                </div>
+                <div class="receipt-row">
+                    <span>Donor:</span>
+                    <span id="receipt-donor"></span>
+                </div>
+                <div class="receipt-row">
+                    <span>Date:</span>
+                    <span id="receipt-date"></span>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="closeSuccessModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
